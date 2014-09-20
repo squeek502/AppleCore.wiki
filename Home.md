@@ -1,2 +1,2 @@
 ### Using AppleCore
-* Integrating food items with AppleCore
+* [[Integrating food items with AppleCore]]
