@@ -12,7 +12,7 @@ The events added by AppleCore are used in the same way as Forge events. They are
 All of the available events can be found [in the various subpackages of the AppleCore API package](https://github.com/squeek502/AppleCore/tree/master/java/squeek/applecore/api), and example usage of each event can be found [in the AppleCore example package](https://github.com/squeek502/AppleCore/tree/master/java/squeek/applecore/example).
 
 ### Accessor
-The [```AppleCoreAPI.accessor```](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/AppleCoreAPI.java#L11) can be used to retrieve various information about food/hunger mechanics/etc. 
+The [```AppleCoreAPI.accessor```](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/AppleCoreAPI.java#L11) can be used to retrieve various values dealing with food/hunger mechanics/etc. 
 ```java
 	return AppleCoreAPI.accessor.isFood(itemStack);
 ```
