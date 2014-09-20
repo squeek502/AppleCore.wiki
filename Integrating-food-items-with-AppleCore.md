@@ -1,13 +1,15 @@
+If you want your food to integrate with AppleCore, **do not call ```FoodStats.addStats(int, float)``` directly** when it is eaten. Use the ItemStack-aware ```FoodStats.func_151686_a(ItemFood, ItemStack)``` method instead.
+
 ### ItemFood integration checklist
 If your food extends ItemFood and uses the standard Minecraft ItemFood methods, your food will integrate with AppleCore without issue.
 - [ ] Have your item extend ```ItemFood```.
 - [ ] Implement the 1.7 ItemStack-aware hunger and saturation getters (```func_150905_g``` for hunger value and ```func_150906_h``` for the saturation modifier).
-- [ ] Use the default ```ItemFood.onEaten``` implementation or make sure that your overridden version still calls the ItemStack-aware version of ```FoodStats.addStats``` (```FoodStats.func_151686_a```).
+- [ ] Use the default ```ItemFood.onEaten``` implementation or make sure that your overridden version still calls ```FoodStats.func_151686_a(ItemFood, ItemStack)``` (the ItemStack-aware version of ```FoodStats.addStats```).
 
-That's it. Your food will integrate properly with AppleCore if you've adhered to all of the above.
+That's it. Your food will integrate properly with AppleCore if you're able to check off all of the above.
 
 ### Non-standard food integration
-If your food does not extend ```ItemFood```, then you can implement AppleCore's [```IEdible``` interface](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/food/IEdible.java) and use [```ItemFoodProxy```](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/food/ItemFoodProxy.java) to call ```FoodStats.func_151686_a``` when the food is eaten.
+If your food does not extend ```ItemFood```, then you can implement AppleCore's [```IEdible``` interface](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/food/IEdible.java) and use [```ItemFoodProxy```](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/food/ItemFoodProxy.java) to call ```FoodStats.func_151686_a(ItemFood, ItemStack)``` when the food is eaten.
 
 Here is a partial example implementation (see [applecore.example.ItemNonStandardFood](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/example/ItemNonStandardFood.java) for the full implementation):
 ```java
