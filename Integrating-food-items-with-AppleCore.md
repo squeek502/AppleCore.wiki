@@ -50,7 +50,7 @@ public class ItemNonStandardFood extends Item implements IEdible
 Note that the above example degrades nicely: if AppleCore is not loaded, it will still function as expected.
 
 ### Making a food item inedible
-Foods are considered inedible, and therefore will return `false` when passed to `AppleCoreAPI.accessor.isFood` [if the Item implementation does not return `EnumAction.eat` or `EnumAction.drink` from `Item.getItemUseAction`](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api_impl/AppleCoreAccessorMutatorImpl.java#L36-L45).
+Foods are considered inedible, and therefore will return `false` when passed to [`AppleCoreAPI.accessor.isFood`]((https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api_impl/AppleCoreAccessorMutatorImpl.java#L36-L45)) if the Item implementation does not return `EnumAction.eat` or `EnumAction.drink` from `Item.getItemUseAction`.
 ```java
 public class ItemFoodEdibleSometimes extends ItemFood
 {
