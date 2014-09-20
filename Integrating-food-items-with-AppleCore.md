@@ -1,4 +1,4 @@
-If you want your food to integrate with AppleCore, **do not call ```FoodStats.addStats(int, float)``` directly** when it is eaten. Use the ItemStack-aware ```FoodStats.func_151686_a(ItemFood, ItemStack)``` method instead.
+If you want your food to integrate with AppleCore, **do not call ```FoodStats.addStats(int, float)```** when it is eaten. Use the ItemStack-aware ```FoodStats.func_151686_a(ItemFood, ItemStack)``` method instead.
 
 ### ItemFood integration checklist
 If your food extends ItemFood and uses the standard Minecraft ItemFood methods, your food will integrate with AppleCore without issue.
