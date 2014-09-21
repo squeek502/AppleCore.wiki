@@ -3,7 +3,7 @@ If you want your food to integrate with AppleCore, **do not call ```FoodStats.ad
 ### ItemFood integration checklist
 If your food extends ItemFood and uses the standard Minecraft ItemFood methods, your food will integrate with AppleCore without issue.
 - [ ] Have your item extend ```ItemFood```.
-- [ ] Implement the 1.7 ItemStack-aware hunger and saturation getters (```func_150905_g``` for hunger value and ```func_150906_h``` for the saturation modifier).
+- [ ] Use the 1.7 ItemStack-aware hunger and saturation getters (```func_150905_g``` for hunger value and ```func_150906_h``` for the saturation modifier).
 - [ ] Use the default ```ItemFood.onEaten``` implementation or make sure that your overridden version still calls ```FoodStats.func_151686_a(ItemFood, ItemStack)``` (the ItemStack-aware version of ```FoodStats.addStats```).
 
 That's it. Your food will integrate properly with AppleCore if you're able to check off all of the above.
