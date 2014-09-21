@@ -16,3 +16,6 @@ You can add the AppleCore mod itself into your dev environment by doing the foll
 If you don't want to use the Maven repository, you can do the following instead:
 * [Download either the API jar or the deobf jar from drone.io](https://drone.io/github.com/squeek502/AppleCore/files).
 * Put the downloaded file in a folder called ```libs``` in your mod's root directory. [ForgeGradle](https://github.com/MinecraftForge/ForgeGradle/) will add ```.jar```'s found in the ```libs``` folder to the build path automatically.
+
+#### The Next Step
+> [[Using the AppleCore API]]
