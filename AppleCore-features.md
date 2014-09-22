@@ -6,6 +6,7 @@
 * Adds [food value information to tooltips while holding SHIFT](http://i.imgur.com/X9d4BHV.png) (can be disabled by the client)
 * Adds a [visualization of potential hunger/saturation restored while holding food](http://zippy.gfycat.com/PowerfulDeafeningHarvestmen.gif) (can be disabled by the client)
 * Adds hunger/saturation/exhaustion info to the debug overlay (F3)
+* Adds a /hunger [player] <value> server command that sets the hunger of either the command sender or the specified player to the specified value
 
 ### Stuff that can be done with AppleCore
 
