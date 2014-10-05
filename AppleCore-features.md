@@ -7,6 +7,7 @@
 * Adds a [visualization of potential hunger/saturation restored while holding food](http://zippy.gfycat.com/PowerfulDeafeningHarvestmen.gif) (can be disabled by the client)
 * Adds hunger/saturation/exhaustion info to the debug overlay (F3)
 * Adds a `/hunger [player] <value>` server command that sets the hunger of either the command sender or the specified player to the specified value
+* Fixes eating/drinking animation speed when the duration is changed in the Forge event `PlayerUseItemEvent.Start`
 
 ### Stuff that can be done with AppleCore
 
