@@ -3,6 +3,7 @@
 * [[AppleCore features]]
 * [[Using the AppleCore API]]
 * [[Integrating food items with AppleCore]]
+* [[Integrating crops with AppleCore]]
 
 #### Mods that use AppleCore
 * [Hunger Overhaul](https://github.com/progwml6/HungerOverhaul) - *Extensive tweaks to hunger and related mechanics*
