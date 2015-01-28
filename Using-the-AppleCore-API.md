@@ -32,3 +32,11 @@ The [```AppleCoreAPI.mutator```](https://github.com/squeek502/AppleCore/blob/mas
 ```
 
 A list of [available methods can be found in the ```IAppleCoreMutator``` interface](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/IAppleCoreMutator.java).
+
+### Dispatcher
+The [```AppleCoreAPI.dispatcher```](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/AppleCoreAPI.java#L13) can be used to fire AppleCore events in a standardized way.
+```java
+	Event.Result allowGrowthResult = AppleCoreAPI.dispatcher.validatePlantGrowth(this, world, x, y, z, random);
+```
+
+A list of [available methods can be found in the ```IAppleCoreDispatcher``` interface](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/IAppleCoreDispatcher.java).
