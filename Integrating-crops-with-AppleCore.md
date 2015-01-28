@@ -2,12 +2,12 @@ Note: This is only relevant if your Block class either does not extend `BlockCro
 
 ### Crop integration
 A general checklist:
-- [ ] For each attempted growth tick of your crop, AppleCore's [`PlantGrowthEvent.AllowGrowthTick`](https://github.com/squeek502/AppleCore/blob/f5270a6ab3a36c6abfb67b245f6e3b1aa76949b0/java/squeek/applecore/api/plants/PlantGrowthEvent.java#L11-L42) should be fired (this can be done by calling [`AppleCoreAPI.dispatcher.validatePlantGrowth`](https://github.com/squeek502/AppleCore/blob/f5270a6ab3a36c6abfb67b245f6e3b1aa76949b0/java/squeek/applecore/api/IAppleCoreDispatcher.java#L11-L16)).
+- [ ] For each attempted growth tick of your crop, AppleCore's [`PlantGrowthEvent.AllowGrowthTick`](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/plants/PlantGrowthEvent.java#L11-L42) should be fired (this can be done by calling [`AppleCoreAPI.dispatcher.validatePlantGrowth`](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/IAppleCoreDispatcher.java#L11-L16)).
 - [ ] The result of the `PlantGrowthEvent.AllowGrowthTick` event should be handled in the following way:
  * `Event.Result.ALLOW`: always allow the growth tick without condition
  * `Event.Result.DEFAULT`: continue with the conditionals as normal
  * `Event.Result.DENY`: always disallow the growth tick
-- [ ] *After* a successful growth tick (and its effects), AppleCore's [`PlantGrowthEvent.GrowthTick`](https://github.com/squeek502/AppleCore/blob/f5270a6ab3a36c6abfb67b245f6e3b1aa76949b0/java/squeek/applecore/api/plants/PlantGrowthEvent.java#L44-L69) should be fired (this can be done by calling [`AppleCoreAPI.dispatcher.announcePlantGrowth`](https://github.com/squeek502/AppleCore/blob/f5270a6ab3a36c6abfb67b245f6e3b1aa76949b0/java/squeek/applecore/api/IAppleCoreDispatcher.java#L18-L21)).
+- [ ] *After* a successful growth tick (and its effects), AppleCore's [`PlantGrowthEvent.GrowthTick`](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/plants/PlantGrowthEvent.java#L44-L69) should be fired (this can be done by calling [`AppleCoreAPI.dispatcher.announcePlantGrowth`](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/api/IAppleCoreDispatcher.java#L18-L21)).
 
 Here is an example implementation ([source file for this example can be found here](https://github.com/squeek502/AppleCore/blob/master/java/squeek/applecore/example/BlockCropsExample.java)):
 ```java
