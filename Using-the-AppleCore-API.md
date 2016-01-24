@@ -41,3 +41,8 @@ The [```AppleCoreAPI.dispatcher```](https://github.com/squeek502/AppleCore/blob/
 ```
 
 A list of [available methods can be found in the ```IAppleCoreDispatcher``` interface](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/IAppleCoreDispatcher.java).
+
+#### Further Reading
+
+> * [[Integrating food items with AppleCore]]
+> * [[Integrating plants with AppleCore]]
