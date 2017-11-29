@@ -12,9 +12,3 @@ A general checklist for manual integration:
 
 An example implementation can be found here: 
 * **[squeek/applecore/example/BlockCropsExample.java](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/example/BlockCropsExample.java)**
-
-## Plant Fertilization
-
-To have your plant fire the AppleCore fertilization (bonemeal) events, all that is necessary is the following:
-
-- [ ] Your plant's `Block` class implements `net.minecraft.block.IGrowable`
