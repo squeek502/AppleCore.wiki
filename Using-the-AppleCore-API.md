@@ -4,7 +4,6 @@ A brief overview of the types of things that can be done with the currently impl
 * [Modify food values, react to food being eaten, or control food stats changes](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/food/FoodEvent.java)
 * Control how the [exhaustion](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/hunger/ExhaustionEvent.java), [health regen](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/hunger/HealthRegenEvent.java), and [starvation](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/hunger/StarvationEvent.java) mechanics work
 * [Control or react to plant growth ticks](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/plants/PlantGrowthEvent.java)
-* [Control or react to plant fertilization (bonemealing)](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/plants/FertilizationEvent.java)
 
 The events added by AppleCore are used in the same way as Forge events. They are also fired on the Forge event bus, so the event handler should be registered using ```MinecraftForge.EVENT_BUS.register```.
 ```java
