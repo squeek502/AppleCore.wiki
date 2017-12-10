@@ -125,7 +125,7 @@ public class BlockEdibleExample extends BlockCake implements IEdibleBlock
 }
 ```
 
-If your `Block` is registered with an `ItemBlock` counterpart, then that's all that is needed. However, if your `Block` and `Item` are not registered together (e.g. like Minecraft's cake, where `Item.getItemFromBlock(Blocks.CAKE)` returns `null`), then you need to register the `Item` <-> `Block` relationship with AppleCore like so (see [IAppleCoreRegistry for more info](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/IAppleCoreRegistry.java):
+If your `Block` is registered with an `ItemBlock` counterpart, then that's all that is needed. However, if your `Block` and `Item` are not registered together (e.g. like Minecraft's cake, where `Item.getItemFromBlock(Blocks.CAKE)` returns `null`), then you need to register the `Item` <-> `Block` relationship with AppleCore like so (see [IAppleCoreRegistry for more info](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/IAppleCoreRegistry.java)):
 ```java
 AppleCoreAPI.registry.registerEdibleBlock(block, item);
 ```
