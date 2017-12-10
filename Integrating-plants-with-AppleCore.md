@@ -1,6 +1,8 @@
 ## Note: Deprecated in Minecraft 1.10.2+
 
-In Minecraft versions 1.10.2 and newer, AppleCore's plant growth events have been deprecated by `net.minecraftforge.event.world.BlockEvent.CropGrowEvent`.
+***In Minecraft versions 1.10.2 and newer, AppleCore's plant growth events have been deprecated by `net.minecraftforge.event.world.BlockEvent.CropGrowEvent`.***
+
+---
 
 ## Plant Growth Ticks
 
