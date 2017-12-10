@@ -70,3 +70,62 @@ public class ItemFoodEdibleSometimes extends ItemFood
 	}
 }
 ```
+
+### Block-based foods (like cake)
+To mark a block as edible, have its `Block` class implement [`IEdibleBlock`](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/food/IEdibleBlock.java). Here is an example implementation with the irrelevant parts removed ([full implementation](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/example/BlockEdibleExample.java)):
+```java
+@Optional.Interface(iface = "squeek.applecore.api.food.IEdibleBlock", modid = "AppleCore")
+public class BlockEdibleExample extends BlockCake implements IEdibleBlock
+{
+	private boolean isEdibleAtMaxHunger = false;
+
+	@Optional.Method(modid = "AppleCore")
+	@Override
+	public void setEdibleAtMaxHunger(boolean value)
+	{
+		isEdibleAtMaxHunger = value;
+	}
+
+	@Optional.Method(modid = "AppleCore")
+	@Override
+	public FoodValues getFoodValues(ItemStack itemStack)
+	{
+		return new FoodValues(2, 0.1f);
+	}
+
+	// This needs to be abstracted into an Optional method,
+	// otherwise the ItemFoodProxy reference will cause problems
+	@Optional.Method(modid = "AppleCore")
+	public void onEatenCompatibility(ItemStack itemStack, EntityPlayer player)
+	{
+		// one possible compatible method
+		player.getFoodStats().addStats(new ItemFoodProxy(this), itemStack);
+
+		// another possible compatible method:
+		// new ItemFoodProxy(this).onEaten(itemStack, player);
+	}
+
+	@Override
+	public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, ItemStack heldItem, EnumFacing side, float hitX, float hitY, float hitZ)
+	{
+		if (player.canEat(isEdibleAtMaxHunger))
+		{
+			if (Loader.isModLoaded("AppleCore"))
+			{
+				onEatenCompatibility(new ItemStack(this), player);
+			}
+			else
+			{
+				// this method is not compatible with AppleCore
+				player.getFoodStats().addStats(2, 0.1f);
+			}
+		}
+		return true;
+	}
+}
+```
+
+If your `Block` is registered with an `ItemBlock` counterpart, then that's all that is needed. However, if your `Block` and `Item` are not registered together (e.g. like Minecraft's cake, where `Item.getItemFromBlock(Blocks.CAKE)` returns `null`), then you need to register the `Item` <-> `Block` relationship with AppleCore like so (see [IAppleCoreRegistry for more info](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/IAppleCoreRegistry.java):
+```java
+AppleCoreAPI.registry.registerEdibleBlock(block, item);
+```
