@@ -75,7 +75,7 @@ public class ItemFoodEdibleSometimes extends ItemFood
 To mark a block as edible, have its `Block` class implement [`IEdibleBlock`](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/api/food/IEdibleBlock.java). Here is an example implementation with the irrelevant parts removed ([full implementation](https://github.com/squeek502/AppleCore/blob/HEAD/java/squeek/applecore/example/BlockEdibleExample.java)):
 ```java
 @Optional.Interface(iface = "squeek.applecore.api.food.IEdibleBlock", modid = "AppleCore")
-public class BlockEdibleExample extends BlockCake implements IEdibleBlock
+public class BlockEdibleExample extends Block implements IEdibleBlock
 {
 	private boolean isEdibleAtMaxHunger = false;
 
